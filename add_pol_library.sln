@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "add_pol_library", "add_pol_library\add_pol_library.csproj", "{72701BF4-550E-4C57-BE99-24B43BE81CC8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "add_pol_library_method", "add_pol_library_method\add_pol_library_method.csproj", "{543361E4-3A06-4585-9507-9EE032D9EA30}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{72701BF4-550E-4C57-BE99-24B43BE81CC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72701BF4-550E-4C57-BE99-24B43BE81CC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72701BF4-550E-4C57-BE99-24B43BE81CC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72701BF4-550E-4C57-BE99-24B43BE81CC8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{543361E4-3A06-4585-9507-9EE032D9EA30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{543361E4-3A06-4585-9507-9EE032D9EA30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{543361E4-3A06-4585-9507-9EE032D9EA30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{543361E4-3A06-4585-9507-9EE032D9EA30}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7E6A3218-DEFE-4F2F-A023-B394992E0AC0}
+	EndGlobalSection
+EndGlobal

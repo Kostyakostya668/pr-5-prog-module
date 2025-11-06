@@ -1,0 +1,793 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище House_managementModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="apartments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="house_id" Type="int" />
+          <Property Name="number" Type="nvarchar" MaxLength="10" />
+          <Property Name="area" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="ownership_type" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="charges">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="resident_id" Type="int" />
+          <Property Name="service_id" Type="int" />
+          <Property Name="period" Type="date" />
+          <Property Name="amount" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="consumption" Type="decimal" Precision="8" Scale="3" />
+          <Property Name="calculation_type" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="employees">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="position" Type="nvarchar" MaxLength="50" />
+          <Property Name="is_active" Type="bit" />
+        </EntityType>
+        <EntityType Name="houses">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="floors" Type="int" />
+          <Property Name="apartments_count" Type="int" />
+          <Property Name="build_year" Type="int" />
+        </EntityType>
+        <EntityType Name="meters">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="apartment_id" Type="int" />
+          <Property Name="service_id" Type="int" />
+          <Property Name="meter_type" Type="nvarchar" MaxLength="50" />
+          <Property Name="serial_number" Type="nvarchar" MaxLength="50" />
+          <Property Name="installation_date" Type="date" />
+          <Property Name="current_reading" Type="decimal" Precision="10" Scale="3" />
+          <Property Name="last_reading_date" Type="date" />
+          <Property Name="last_reading_value" Type="decimal" Precision="10" Scale="3" />
+          <Property Name="is_active" Type="bit" />
+        </EntityType>
+        <EntityType Name="payments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="resident_id" Type="int" />
+          <Property Name="payment_date" Type="date" />
+          <Property Name="amount" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="payment_method" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="residents">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" />
+          <Property Name="apartment_id" Type="int" />
+          <Property Name="full_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="residents_count" Type="int" />
+          <Property Name="account_balance" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="service_requests">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="resident_id" Type="int" />
+          <Property Name="type" Type="nvarchar" MaxLength="50" />
+          <Property Name="description" Type="nvarchar(max)" />
+          <Property Name="status" Type="nvarchar" MaxLength="20" />
+          <Property Name="created_at" Type="datetime2" Precision="7" />
+        </EntityType>
+        <EntityType Name="services">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="type" Type="nvarchar" MaxLength="20" />
+          <Property Name="unit" Type="nvarchar" MaxLength="20" />
+          <Property Name="tariff" Type="decimal" Precision="8" Scale="4" />
+          <Property Name="calculation_base" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="email" Type="nvarchar" MaxLength="100" />
+          <Property Name="role" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="is_active" Type="bit" />
+        </EntityType>
+        <Association Name="FK__apartment__house__403A8C7D">
+          <End Role="houses" Type="Self.houses" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="apartments" Type="Self.apartments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="houses">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="apartments">
+              <PropertyRef Name="house_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__charges__residen__52593CB8">
+          <End Role="residents" Type="Self.residents" Multiplicity="0..1" />
+          <End Role="charges" Type="Self.charges" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="residents">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="charges">
+              <PropertyRef Name="resident_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__charges__service__534D60F1">
+          <End Role="services" Type="Self.services" Multiplicity="0..1" />
+          <End Role="charges" Type="Self.charges" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="charges">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__employees__user___5AEE82B9">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="employees" Type="Self.employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="employees">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meters__apartmen__4D94879B">
+          <End Role="apartments" Type="Self.apartments" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meters" Type="Self.meters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="apartments">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meters">
+              <PropertyRef Name="apartment_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meters__service___4E88ABD4">
+          <End Role="services" Type="Self.services" Multiplicity="0..1" />
+          <End Role="meters" Type="Self.meters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meters">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__payments__reside__571DF1D5">
+          <End Role="residents" Type="Self.residents" Multiplicity="0..1" />
+          <End Role="payments" Type="Self.payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="residents">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="payments">
+              <PropertyRef Name="resident_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__residents__apart__45F365D3">
+          <End Role="apartments" Type="Self.apartments" Multiplicity="0..1" />
+          <End Role="residents" Type="Self.residents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="apartments">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="residents">
+              <PropertyRef Name="apartment_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__residents__user___44FF419A">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="residents" Type="Self.residents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="residents">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__service_r__resid__60A75C0F">
+          <End Role="residents" Type="Self.residents" Multiplicity="0..1" />
+          <End Role="service_requests" Type="Self.service_requests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="residents">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="service_requests">
+              <PropertyRef Name="resident_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище House_managementModelContainer">
+          <EntitySet Name="apartments" EntityType="Self.apartments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="charges" EntityType="Self.charges" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="employees" EntityType="Self.employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="houses" EntityType="Self.houses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="meters" EntityType="Self.meters" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="payments" EntityType="Self.payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="residents" EntityType="Self.residents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="service_requests" EntityType="Self.service_requests" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="services" EntityType="Self.services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__apartment__house__403A8C7D" Association="Self.FK__apartment__house__403A8C7D">
+            <End Role="houses" EntitySet="houses" />
+            <End Role="apartments" EntitySet="apartments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__charges__residen__52593CB8" Association="Self.FK__charges__residen__52593CB8">
+            <End Role="residents" EntitySet="residents" />
+            <End Role="charges" EntitySet="charges" />
+          </AssociationSet>
+          <AssociationSet Name="FK__charges__service__534D60F1" Association="Self.FK__charges__service__534D60F1">
+            <End Role="services" EntitySet="services" />
+            <End Role="charges" EntitySet="charges" />
+          </AssociationSet>
+          <AssociationSet Name="FK__employees__user___5AEE82B9" Association="Self.FK__employees__user___5AEE82B9">
+            <End Role="users" EntitySet="users" />
+            <End Role="employees" EntitySet="employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meters__apartmen__4D94879B" Association="Self.FK__meters__apartmen__4D94879B">
+            <End Role="apartments" EntitySet="apartments" />
+            <End Role="meters" EntitySet="meters" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meters__service___4E88ABD4" Association="Self.FK__meters__service___4E88ABD4">
+            <End Role="services" EntitySet="services" />
+            <End Role="meters" EntitySet="meters" />
+          </AssociationSet>
+          <AssociationSet Name="FK__payments__reside__571DF1D5" Association="Self.FK__payments__reside__571DF1D5">
+            <End Role="residents" EntitySet="residents" />
+            <End Role="payments" EntitySet="payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__residents__apart__45F365D3" Association="Self.FK__residents__apart__45F365D3">
+            <End Role="apartments" EntitySet="apartments" />
+            <End Role="residents" EntitySet="residents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__residents__user___44FF419A" Association="Self.FK__residents__user___44FF419A">
+            <End Role="users" EntitySet="users" />
+            <End Role="residents" EntitySet="residents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__service_r__resid__60A75C0F" Association="Self.FK__service_r__resid__60A75C0F">
+            <End Role="residents" EntitySet="residents" />
+            <End Role="service_requests" EntitySet="service_requests" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="House_managementModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="apartments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="house_id" Type="Int32" />
+          <Property Name="number" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="area" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="ownership_type" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="houses" Relationship="Self.FK__apartment__house__403A8C7D" FromRole="apartments" ToRole="houses" />
+          <NavigationProperty Name="meters" Relationship="Self.FK__meters__apartmen__4D94879B" FromRole="apartments" ToRole="meters" />
+          <NavigationProperty Name="residents" Relationship="Self.FK__residents__apart__45F365D3" FromRole="apartments" ToRole="residents" />
+        </EntityType>
+        <EntityType Name="charges">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="resident_id" Type="Int32" />
+          <Property Name="service_id" Type="Int32" />
+          <Property Name="period" Type="DateTime" Precision="0" />
+          <Property Name="amount" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="consumption" Type="Decimal" Precision="8" Scale="3" />
+          <Property Name="calculation_type" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="residents" Relationship="Self.FK__charges__residen__52593CB8" FromRole="charges" ToRole="residents" />
+          <NavigationProperty Name="services" Relationship="Self.FK__charges__service__534D60F1" FromRole="charges" ToRole="services" />
+        </EntityType>
+        <EntityType Name="employees">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="full_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="is_active" Type="Boolean" />
+          <NavigationProperty Name="users" Relationship="Self.FK__employees__user___5AEE82B9" FromRole="employees" ToRole="users" />
+        </EntityType>
+        <EntityType Name="houses">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="floors" Type="Int32" />
+          <Property Name="apartments_count" Type="Int32" />
+          <Property Name="build_year" Type="Int32" />
+          <NavigationProperty Name="apartments" Relationship="Self.FK__apartment__house__403A8C7D" FromRole="houses" ToRole="apartments" />
+        </EntityType>
+        <EntityType Name="meters">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="apartment_id" Type="Int32" />
+          <Property Name="service_id" Type="Int32" />
+          <Property Name="meter_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="serial_number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="installation_date" Type="DateTime" Precision="0" />
+          <Property Name="current_reading" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="last_reading_date" Type="DateTime" Precision="0" />
+          <Property Name="last_reading_value" Type="Decimal" Precision="10" Scale="3" />
+          <Property Name="is_active" Type="Boolean" />
+          <NavigationProperty Name="apartments" Relationship="Self.FK__meters__apartmen__4D94879B" FromRole="meters" ToRole="apartments" />
+          <NavigationProperty Name="services" Relationship="Self.FK__meters__service___4E88ABD4" FromRole="meters" ToRole="services" />
+        </EntityType>
+        <EntityType Name="payments">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="resident_id" Type="Int32" />
+          <Property Name="payment_date" Type="DateTime" Precision="0" />
+          <Property Name="amount" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="payment_method" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="residents" Relationship="Self.FK__payments__reside__571DF1D5" FromRole="payments" ToRole="residents" />
+        </EntityType>
+        <EntityType Name="residents">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" />
+          <Property Name="apartment_id" Type="Int32" />
+          <Property Name="full_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="residents_count" Type="Int32" />
+          <Property Name="account_balance" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="apartments" Relationship="Self.FK__residents__apart__45F365D3" FromRole="residents" ToRole="apartments" />
+          <NavigationProperty Name="charges" Relationship="Self.FK__charges__residen__52593CB8" FromRole="residents" ToRole="charges" />
+          <NavigationProperty Name="payments" Relationship="Self.FK__payments__reside__571DF1D5" FromRole="residents" ToRole="payments" />
+          <NavigationProperty Name="users" Relationship="Self.FK__residents__user___44FF419A" FromRole="residents" ToRole="users" />
+          <NavigationProperty Name="service_requests" Relationship="Self.FK__service_r__resid__60A75C0F" FromRole="residents" ToRole="service_requests" />
+        </EntityType>
+        <EntityType Name="service_requests">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="resident_id" Type="Int32" />
+          <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="7" />
+          <NavigationProperty Name="residents" Relationship="Self.FK__service_r__resid__60A75C0F" FromRole="service_requests" ToRole="residents" />
+        </EntityType>
+        <EntityType Name="services">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="unit" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="tariff" Type="Decimal" Precision="8" Scale="4" />
+          <Property Name="calculation_base" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="charges" Relationship="Self.FK__charges__service__534D60F1" FromRole="services" ToRole="charges" />
+          <NavigationProperty Name="meters" Relationship="Self.FK__meters__service___4E88ABD4" FromRole="services" ToRole="meters" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="is_active" Type="Boolean" />
+          <NavigationProperty Name="employees" Relationship="Self.FK__employees__user___5AEE82B9" FromRole="users" ToRole="employees" />
+          <NavigationProperty Name="residents" Relationship="Self.FK__residents__user___44FF419A" FromRole="users" ToRole="residents" />
+        </EntityType>
+        <Association Name="FK__apartment__house__403A8C7D">
+          <End Role="houses" Type="Self.houses" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="apartments" Type="Self.apartments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="houses">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="apartments">
+              <PropertyRef Name="house_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meters__apartmen__4D94879B">
+          <End Role="apartments" Type="Self.apartments" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="meters" Type="Self.meters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="apartments">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meters">
+              <PropertyRef Name="apartment_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__residents__apart__45F365D3">
+          <End Role="apartments" Type="Self.apartments" Multiplicity="0..1" />
+          <End Role="residents" Type="Self.residents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="apartments">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="residents">
+              <PropertyRef Name="apartment_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__charges__residen__52593CB8">
+          <End Role="residents" Type="Self.residents" Multiplicity="0..1" />
+          <End Role="charges" Type="Self.charges" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="residents">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="charges">
+              <PropertyRef Name="resident_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__charges__service__534D60F1">
+          <End Role="services" Type="Self.services" Multiplicity="0..1" />
+          <End Role="charges" Type="Self.charges" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="charges">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__employees__user___5AEE82B9">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="employees" Type="Self.employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="employees">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__meters__service___4E88ABD4">
+          <End Role="services" Type="Self.services" Multiplicity="0..1" />
+          <End Role="meters" Type="Self.meters" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="services">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="meters">
+              <PropertyRef Name="service_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__payments__reside__571DF1D5">
+          <End Role="residents" Type="Self.residents" Multiplicity="0..1" />
+          <End Role="payments" Type="Self.payments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="residents">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="payments">
+              <PropertyRef Name="resident_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__residents__user___44FF419A">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="residents" Type="Self.residents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="residents">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__service_r__resid__60A75C0F">
+          <End Role="residents" Type="Self.residents" Multiplicity="0..1" />
+          <End Role="service_requests" Type="Self.service_requests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="residents">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="service_requests">
+              <PropertyRef Name="resident_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BdCon" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="apartments" EntityType="Self.apartments" />
+          <EntitySet Name="charges" EntityType="Self.charges" />
+          <EntitySet Name="employees" EntityType="Self.employees" />
+          <EntitySet Name="houses" EntityType="Self.houses" />
+          <EntitySet Name="meters" EntityType="Self.meters" />
+          <EntitySet Name="payments" EntityType="Self.payments" />
+          <EntitySet Name="residents" EntityType="Self.residents" />
+          <EntitySet Name="service_requests" EntityType="Self.service_requests" />
+          <EntitySet Name="services" EntityType="Self.services" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="users" EntityType="Self.users" />
+          <AssociationSet Name="FK__apartment__house__403A8C7D" Association="Self.FK__apartment__house__403A8C7D">
+            <End Role="houses" EntitySet="houses" />
+            <End Role="apartments" EntitySet="apartments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meters__apartmen__4D94879B" Association="Self.FK__meters__apartmen__4D94879B">
+            <End Role="apartments" EntitySet="apartments" />
+            <End Role="meters" EntitySet="meters" />
+          </AssociationSet>
+          <AssociationSet Name="FK__residents__apart__45F365D3" Association="Self.FK__residents__apart__45F365D3">
+            <End Role="apartments" EntitySet="apartments" />
+            <End Role="residents" EntitySet="residents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__charges__residen__52593CB8" Association="Self.FK__charges__residen__52593CB8">
+            <End Role="residents" EntitySet="residents" />
+            <End Role="charges" EntitySet="charges" />
+          </AssociationSet>
+          <AssociationSet Name="FK__charges__service__534D60F1" Association="Self.FK__charges__service__534D60F1">
+            <End Role="services" EntitySet="services" />
+            <End Role="charges" EntitySet="charges" />
+          </AssociationSet>
+          <AssociationSet Name="FK__employees__user___5AEE82B9" Association="Self.FK__employees__user___5AEE82B9">
+            <End Role="users" EntitySet="users" />
+            <End Role="employees" EntitySet="employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK__meters__service___4E88ABD4" Association="Self.FK__meters__service___4E88ABD4">
+            <End Role="services" EntitySet="services" />
+            <End Role="meters" EntitySet="meters" />
+          </AssociationSet>
+          <AssociationSet Name="FK__payments__reside__571DF1D5" Association="Self.FK__payments__reside__571DF1D5">
+            <End Role="residents" EntitySet="residents" />
+            <End Role="payments" EntitySet="payments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__residents__user___44FF419A" Association="Self.FK__residents__user___44FF419A">
+            <End Role="users" EntitySet="users" />
+            <End Role="residents" EntitySet="residents" />
+          </AssociationSet>
+          <AssociationSet Name="FK__service_r__resid__60A75C0F" Association="Self.FK__service_r__resid__60A75C0F">
+            <End Role="residents" EntitySet="residents" />
+            <End Role="service_requests" EntitySet="service_requests" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище House_managementModelContainer" CdmEntityContainer="BdCon">
+          <EntitySetMapping Name="apartments">
+            <EntityTypeMapping TypeName="House_managementModel.apartments">
+              <MappingFragment StoreEntitySet="apartments">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="house_id" ColumnName="house_id" />
+                <ScalarProperty Name="number" ColumnName="number" />
+                <ScalarProperty Name="area" ColumnName="area" />
+                <ScalarProperty Name="ownership_type" ColumnName="ownership_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="charges">
+            <EntityTypeMapping TypeName="House_managementModel.charges">
+              <MappingFragment StoreEntitySet="charges">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="resident_id" ColumnName="resident_id" />
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+                <ScalarProperty Name="period" ColumnName="period" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="consumption" ColumnName="consumption" />
+                <ScalarProperty Name="calculation_type" ColumnName="calculation_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="employees">
+            <EntityTypeMapping TypeName="House_managementModel.employees">
+              <MappingFragment StoreEntitySet="employees">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="position" ColumnName="position" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="houses">
+            <EntityTypeMapping TypeName="House_managementModel.houses">
+              <MappingFragment StoreEntitySet="houses">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="floors" ColumnName="floors" />
+                <ScalarProperty Name="apartments_count" ColumnName="apartments_count" />
+                <ScalarProperty Name="build_year" ColumnName="build_year" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="meters">
+            <EntityTypeMapping TypeName="House_managementModel.meters">
+              <MappingFragment StoreEntitySet="meters">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="apartment_id" ColumnName="apartment_id" />
+                <ScalarProperty Name="service_id" ColumnName="service_id" />
+                <ScalarProperty Name="meter_type" ColumnName="meter_type" />
+                <ScalarProperty Name="serial_number" ColumnName="serial_number" />
+                <ScalarProperty Name="installation_date" ColumnName="installation_date" />
+                <ScalarProperty Name="current_reading" ColumnName="current_reading" />
+                <ScalarProperty Name="last_reading_date" ColumnName="last_reading_date" />
+                <ScalarProperty Name="last_reading_value" ColumnName="last_reading_value" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="payments">
+            <EntityTypeMapping TypeName="House_managementModel.payments">
+              <MappingFragment StoreEntitySet="payments">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="resident_id" ColumnName="resident_id" />
+                <ScalarProperty Name="payment_date" ColumnName="payment_date" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="payment_method" ColumnName="payment_method" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="residents">
+            <EntityTypeMapping TypeName="House_managementModel.residents">
+              <MappingFragment StoreEntitySet="residents">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="apartment_id" ColumnName="apartment_id" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="residents_count" ColumnName="residents_count" />
+                <ScalarProperty Name="account_balance" ColumnName="account_balance" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="service_requests">
+            <EntityTypeMapping TypeName="House_managementModel.service_requests">
+              <MappingFragment StoreEntitySet="service_requests">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="resident_id" ColumnName="resident_id" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="services">
+            <EntityTypeMapping TypeName="House_managementModel.services">
+              <MappingFragment StoreEntitySet="services">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="unit" ColumnName="unit" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="calculation_base" ColumnName="calculation_base" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="House_managementModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="House_managementModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

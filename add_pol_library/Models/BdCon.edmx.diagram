@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="30780db13e674e4a9b10e8ad06ae77bf" Name="Diagram1">
+        <EntityTypeShape EntityType="House_managementModel.apartments" Width="1.5" PointX="3.75" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.charges" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.employees" Width="1.5" PointX="3.125" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.houses" Width="1.875" PointX="0.875" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.meters" Width="1.5" PointX="8.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.payments" Width="1.5" PointX="8.25" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.residents" Width="1.5" PointX="6" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.service_requests" Width="1.5" PointX="8.25" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.services" Width="1.5" PointX="6" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="10.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="House_managementModel.users" Width="1.75" PointX="0.5" PointY="7.125" IsExpanded="true" />
+        <AssociationConnector Association="House_managementModel.FK__apartment__house__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__meters__apartmen__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__residents__apart__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__charges__residen__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__charges__service__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__employees__user___5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__meters__service___4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__payments__reside__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__residents__user___44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="House_managementModel.FK__service_r__resid__60A75C0F" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
